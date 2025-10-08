@@ -1,24 +1,53 @@
-import logo from './logo.svg';
+import { useRef, useState } from 'react';
 import './App.css';
 
 function App() {
+  const [toDo, setToDo] = useState([])
+
+  const inputRef = useRef()
+
+  const handleAddToDo = () => {
+    const text = inputRef.current.value;
+    const newItem = {text, completed: false}
+    setToDo([...toDo, newItem])
+    inputRef.current.value = '';    
+  }
+
+  const handleCompleteToDo = (index) => {
+    const toDoCopy = [...toDo];
+    toDoCopy[index].completed = !toDoCopy[index].completed;
+    setToDo(toDoCopy);
+  }
+
+  const handleDeleteToDo = (index) => {
+    const toDoCopy = [...toDo];
+    toDoCopy.splice(index, 1);
+    setToDo(toDoCopy);    
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {/* Container */}
+      <div className='container'>
+        {/* Header */}
+        <h1>To Do List</h1>
+        {/* List */}
+        <ul>
+          {toDo.map((item, index) => (
+            <li key={index} className={item.completed ? 'done' : ''}>
+              <span className="task-text" onClick={() => handleCompleteToDo(index)}>{item.text}</span>
+              <span className="delete" onClick={() => handleDeleteToDo(index)}>✖</span>
+            </li>
+          ))}
+        </ul>
+        {/* Input */}
+        <input ref={inputRef} placeholder='Add An Item Here...' />
+        {/* Add Button */}
+        <button onClick={handleAddToDo}>Add</button>
+      </div>
+      {/* Footer */}
+      <footer className="footer"><p>To Do List © 2025 | Created by <span>Shan</span></p></footer>
+    </>
   );
 }
 
